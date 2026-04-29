@@ -1,0 +1,23 @@
+{% extends 'planner/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">Your Study Plan: {{ plan.subject }}</h3>
+                <span class="badge bg-light text-primary">{{ plan.level }}</span>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Duration: {{ plan.duration }} days | Generated: {{ plan.created_at|date:"M d, Y" }}</p>
+                <hr>
+                <div class="plan-content" style="white-space: pre-wrap; font-family: monospace;">{{ plan.generated_text }}</div>
+            </div>
+            <div class="card-footer text-end">
+                <a href="{% url 'home' %}" class="btn btn-secondary">Generate Another Plan</a>
+                <a href="{% url 'history' %}" class="btn btn-outline-primary">View My Plans</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
